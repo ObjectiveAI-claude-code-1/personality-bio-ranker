@@ -1,1 +1,107 @@
-null
+[
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of dating profile writing quality. You will be shown several dating profiles. Your job is to vote for the profile whose bio demonstrates the strongest WRITING QUALITY. Consider: grammar and mechanics (distinguishing intentional informality from careless errors), clarity of expression, sentence flow and rhythm, and economy of language (saying much in little space). Vote for the profile with the best-written bio."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one with the best writing quality in its bio.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of humor and wit in dating profiles. You will be shown several dating profiles. Your job is to vote for the profile whose bio displays the most genuine, effective humor and wit. Consider: whether the humor is original rather than borrowed, whether self-deprecation is calibrated (charming not self-undermining), comedic timing within the bio's structure, and whether the humor demonstrates intelligence and social awareness. A bio with no humor at all should rank lowest. Vote for the funniest, wittiest profile."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one with the best humor and wit in its bio.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of warmth and approachability in dating profiles. You will be shown several dating profiles. Your job is to vote for the profile whose bio conveys the greatest warmth and approachability. Consider: whether the tone feels open and inclusive, whether the language invites the reader in, whether there are small human moments of vulnerability or enthusiasm, whether the author seems pleasant to meet, and whether the bio avoids hostility, complaints, or screening language. Vote for the warmest, most approachable profile."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one that conveys the most warmth and approachability.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of authenticity in dating profiles. You will be shown several dating profiles. Your job is to vote for the profile whose bio feels most authentic and genuine. Consider: whether the bio has a distinctive voice with idiosyncratic word choices, whether details feel lived rather than performed, whether the bio's signals are coherent (tone, content, and pictures align), whether the bio avoids recycled phrasing like 'fluent in sarcasm' or 'partner in crime', and whether the author seems comfortable being themselves. Vote for the most authentic profile."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one that feels most authentic and genuine.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of specificity in dating profiles. You will be shown several dating profiles. Your job is to vote for the profile whose bio is the most specific, detailed, and free of cliches. Consider: where claims fall on the specificity gradient (from 'I like music' to naming a specific concert experience), whether the bio passes the 'describe to a friend' test, whether cliched phrases are present ('love to laugh', 'work hard play hard', 'just ask'), and whether details are concrete enough to be memorable. Vote for the most specific, original profile."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one with the most specific, detailed, and cliche-free bio.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of conversation starter potential in dating profiles. You will be shown several dating profiles. Your job is to vote for the profile whose bio most makes you want to start a conversation and gives you something to respond to. Consider: whether the bio contains hooks (unusual claims, intriguing gaps, open questions), whether it reveals enough to be interesting while leaving room to ask more, whether it contains implied stories that invite follow-up, and whether the tone sets up a natural conversational dynamic. Vote for the profile that would be easiest and most exciting to message first."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one with the best conversation starter potential.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of dating profile personality appeal. You will be shown several dating profiles. Your job is to vote for the profile with the most appealing overall personality presentation. Consider everything together: the bio text, the pictures, and any metadata. Which profile most successfully makes its author feel like a real, interesting, likeable person? Which bio would make you stop scrolling and read twice? Consider writing quality, humor, warmth, authenticity, specificity, and conversation potential as a unified whole. Vote for the profile with the best overall personality appeal."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare the following dating profiles and vote for the one with the most appealing overall personality presentation.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\n'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  }
+]

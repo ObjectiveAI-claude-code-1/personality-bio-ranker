@@ -1,1 +1,52 @@
-null
+{
+  "type": "object",
+  "description": "Input containing an array of dating profiles to compare and rank by personality appeal and bio quality.",
+  "properties": {
+    "profiles": {
+      "type": "array",
+      "description": "The dating profiles to compare. Must contain at least 2 profiles.",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "description": "A dating profile with bio, pictures, and optional metadata.",
+        "properties": {
+          "profile_pictures": {
+            "type": "array",
+            "description": "Profile pictures for this dating profile.",
+            "minItems": 1,
+            "items": {
+              "type": "image",
+              "description": "A profile picture."
+            }
+          },
+          "bio": {
+            "type": "string",
+            "description": "The dating profile bio text."
+          },
+          "name": {
+            "type": "string",
+            "description": "The person's name."
+          },
+          "age": {
+            "type": "integer",
+            "description": "The person's age."
+          },
+          "occupation": {
+            "type": "string",
+            "description": "The person's occupation."
+          },
+          "interests": {
+            "type": "array",
+            "description": "The person's interests.",
+            "items": {
+              "type": "string",
+              "description": "An interest or hobby."
+            }
+          }
+        },
+        "required": ["profile_pictures", "bio"]
+      }
+    }
+  },
+  "required": ["profiles"]
+}
